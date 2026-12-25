@@ -3,7 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const API_BASE =
-  process.env.NEXT_PUBLIC_API_BASE || "http://localhost:8001";
+  process.env.NEXT_PUBLIC_API_BASE !== undefined
+    ? process.env.NEXT_PUBLIC_API_BASE.replace(/\/+$/, "")
+    : process.env.NODE_ENV === "production"
+      ? ""
+      : "http://localhost:8001";
 
 type ToolCallTrace = {
   tool: string;

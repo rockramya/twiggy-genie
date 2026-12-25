@@ -24,10 +24,11 @@ load_dotenv(Path(__file__).resolve().parent / ".env")
 # CONFIGURATION
 # --------------------------------------------------
 
+_PORT = os.getenv("PORT", "8001")
 MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 MCP_URL = os.getenv(
     "TWIGGY_MCP_URL",
-    "http://127.0.0.1:8001/mcp/",
+    f"http://127.0.0.1:{_PORT}/mcp/",
 )
 
 client = AsyncGroq(

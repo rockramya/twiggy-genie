@@ -15,9 +15,10 @@ mcp = FastMCP(
     streamable_http_path="/",
 )
 
+_PORT = os.getenv("PORT", "8001")
 API_BASE = os.getenv(
     "TWIGGY_API_BASE",
-    "http://127.0.0.1:8001",
+    f"http://127.0.0.1:{_PORT}",
 )
 
 
