@@ -1,0 +1,30 @@
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Local database & eval output
+backend/*.db
+backend/*.db-journal
+backend/*.db-wal
+backend/eval_results.json
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
