@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://twiggy-genie-01.onrender.com/api/:path*"
+    },
+    {
+      "source": "/health",
+      "destination": "https://twiggy-genie-01.onrender.com/health"
+    },
+    {
+      "source": "/mcp",
+      "destination": "https://twiggy-genie-01.onrender.com/mcp/"
+    },
+    {
+      "source": "/mcp/",
+      "destination": "https://twiggy-genie-01.onrender.com/mcp/"
+    },
+    {
+      "source": "/mcp/:path*",
+      "destination": "https://twiggy-genie-01.onrender.com/mcp/:path*"
+    }
+  ]
+}
