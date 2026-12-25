@@ -8,3 +8,4 @@ sqlalchemy
 python-multipart
 httpx
 mcp
+bcrypt==5.0.0
