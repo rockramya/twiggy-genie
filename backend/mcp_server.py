@@ -5,6 +5,7 @@ from typing import Optional
 import httpx
 from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP, Context
+from mcp.server.transport_security import TransportSecuritySettings
 
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
@@ -13,6 +14,11 @@ mcp = FastMCP(
     stateless_http=True,
     json_response=True,
     streamable_http_path="/",
+    # Remote server behind Render/Vercel proxy with per-user Bearer JWT auth;
+    # disable localhost-only Host header restriction (prevents HTTP 421).
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=False,
+    ),
 )
 
 _PORT = os.getenv("PORT", "8001")
